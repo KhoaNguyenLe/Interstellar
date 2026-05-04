@@ -39,10 +39,10 @@ from pvlib.solarposition import get_solarposition
 from pvlib.tracking import singleaxis
 
 # ─── Site Configuration (NREL SRRL, Golden, CO) ─────────────────────────────
+# Canonical values in src/config.py; duplicated here for standalone execution.
 LATITUDE = 39.742
 LONGITUDE = -105.18
 ALTITUDE = 1829  # meters
-# Match merged parquet / NREL BMS minute-of-day (MST).
 TIMEZONE = "MST"
 
 # ─── Tracker Configuration ──────────────────────────────────────────────────

@@ -34,20 +34,21 @@ from pvlib import solarposition
 from pvlib.irradiance import get_total_irradiance, get_extra_radiation
 from pvlib.tracking import singleaxis
 
-# ─── Local paths — edit these to match your machine ──────────────────────────
+# ─── Local paths -- edit these to match your machine ──────────────────────────
 # Default: this repo's `data/` folder. Override with env LOCAL_NREL.
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 LOCAL_BASE = Path(os.environ.get("LOCAL_NREL", str(_REPO_ROOT / "data")))
-LOCAL_TAR       = LOCAL_BASE / "nrel_images_2018.tar"
-LOCAL_TAR_INDEX = LOCAL_BASE / "nrel_images_2018_index.csv"
-LOCAL_WEATHER   = LOCAL_BASE / "weather"          # put 2018 weather CSVs here
+LOCAL_TAR       = LOCAL_BASE / "images" / "nrel_images_2018.tar"
+LOCAL_TAR_INDEX = LOCAL_BASE / "images" / "nrel_images_2018_index.csv"
+LOCAL_WEATHER   = LOCAL_BASE / "meteorological"   # put 2018 weather CSVs here
 LOCAL_TXT_DIR   = LOCAL_BASE / "NREL3"            # optional: local copy of txt files
-                                                   # if absent, ASI columns → NaN
-LOCAL_OUTPUT    = LOCAL_BASE / "merge_parquets"
+                                                   # if absent, ASI columns are NaN
+LOCAL_OUTPUT    = LOCAL_BASE / "preprocessed"
 LOCAL_OUTPUT.mkdir(parents=True, exist_ok=True)
 OUTPUT_FILE     = LOCAL_OUTPUT / "nrel_merged_2018_tar.parquet"
 
 # ─── Site configuration (NREL SRRL, Golden CO) ────────────────────────────────
+# Canonical values in src/config.py; duplicated here for standalone execution.
 LATITUDE   = 39.742
 LONGITUDE  = -105.18
 ALTITUDE   = 1829.0

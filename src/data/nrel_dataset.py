@@ -35,11 +35,14 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Literal, Optional, Tuple
 
-# Sibling module (works when imported from repo root or as a script)
-_data_dir = Path(__file__).resolve().parent
-if str(_data_dir) not in sys.path:
-    sys.path.insert(0, str(_data_dir))
-from tar_image_store import TarImageStore  # noqa: E402
+# Sibling module import (works both as package and standalone script)
+try:
+    from .tar_image_store import TarImageStore
+except ImportError:
+    _data_dir = Path(__file__).resolve().parent
+    if str(_data_dir) not in sys.path:
+        sys.path.insert(0, str(_data_dir))
+    from tar_image_store import TarImageStore  # noqa: E402
 
 import numpy as np
 import pandas as pd

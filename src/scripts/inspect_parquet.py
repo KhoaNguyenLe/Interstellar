@@ -58,8 +58,8 @@ EXPECTED_COLUMNS = [
 
 
 def default_parquet_path() -> Path:
-    repo_root = Path(__file__).resolve().parents[1]
-    return repo_root / "data" / "merge_parquets" / "nrel_merged_2018_2021.parquet"
+    repo_root = Path(__file__).resolve().parents[2]
+    return repo_root / "data" / "preprocessed" / "nrel_merged_2018_tar.parquet"
 
 
 def main() -> int:

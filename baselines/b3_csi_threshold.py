@@ -42,10 +42,11 @@ from pvlib.solarposition import get_solarposition
 from pvlib.tracking import singleaxis
 
 # ─── Site Configuration (NREL SRRL, Golden, CO) ─────────────────────────────
+# Canonical values in src/config.py; duplicated here for standalone execution.
 LATITUDE = 39.742
 LONGITUDE = -105.18
 ALTITUDE = 1829  # meters
-TIMEZONE = "America/Denver"
+TIMEZONE = "MST"  # NREL BMS data uses MST (no daylight saving)
 
 # ─── Tracker Configuration ──────────────────────────────────────────────────
 AXIS_TILT = 0       # Horizontal axis
