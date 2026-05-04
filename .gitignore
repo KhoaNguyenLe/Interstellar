@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (managed via HuggingFace)
+data/images/
+data/meteorological/
+data/preprocessed/
+data/weather/
+data/merge_parquets/
+data/*.csv
+data/*.tar
+*.tar
+*.parquet
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large results (keep metrics JSONs, exclude large CSVs/PNGs)
+results/*.csv
+results/*.png
+
+# Credentials
+*.pem
+*.key
+credentials*
+
+# Documents that shouldn't be in repo
+*.docx
+*.pdf

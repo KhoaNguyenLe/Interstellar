@@ -1,0 +1,26 @@
+{
+  "AngleMSE": {
+    "energy_Wh_m2": 95158.64583333333,
+    "optimal_Wh_m2": 105260.27083333333,
+    "gap_vs_optimal_pct": 9.596806962424292,
+    "val_mae": 8.811796667220746
+  },
+  "POARegret": {
+    "energy_Wh_m2": 91108.84375,
+    "optimal_Wh_m2": 105260.27083333333,
+    "gap_vs_optimal_pct": 13.444224465031418,
+    "val_mae": 16.158873440356963
+  },
+  "ActionClass": {
+    "energy_Wh_m2": 90675.8125,
+    "optimal_Wh_m2": 105260.27083333333,
+    "gap_vs_optimal_pct": 13.855615435785854,
+    "val_mae": 0.0
+  },
+  "HorizonRegret": {
+    "energy_Wh_m2": 89916.23958333333,
+    "optimal_Wh_m2": 105260.27083333333,
+    "gap_vs_optimal_pct": 14.577229498388222,
+    "val_mae": 16.0225469386324
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "overall_angle_mae_deg": 4.111489295959473,
+  "overall_angle_rmse_deg": 10.433749198913574,
+  "n_val_samples": 940,
+  "clear_count": 192,
+  "clear_angle_mae_deg": 4.338461399078369,
+  "partly_cloudy_count": 95,
+  "partly_cloudy_angle_mae_deg": 4.368189334869385,
+  "overcast_count": 634,
+  "overcast_angle_mae_deg": 3.7406091690063477,
+  "energy_pred_Wh_m2": 34406.99884885283,
+  "energy_b1_Wh_m2": 69355.328125,
+  "energy_optimal_Wh_m2": 69686.859375,
+  "energy_gain_vs_b1_pct": -50.39025871690686,
+  "energy_gap_vs_optimal_pct": 50.62627422524329
+}
