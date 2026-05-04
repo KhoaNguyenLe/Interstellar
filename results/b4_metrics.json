@@ -1,0 +1,17 @@
+{
+  "total_timesteps": 2606,
+  "angle_mae_deg": 14.5,
+  "total_energy_b1_Wh_m2": 1383148.5,
+  "total_energy_b4_Wh_m2": 1396543.2,
+  "total_energy_b2_Wh_m2": 1033507.8,
+  "energy_gain_b4_vs_b1_pct": 0.968,
+  "clear_count": 708,
+  "clear_gain_pct": 0.122,
+  "clear_angle_mae": 2.84,
+  "partly_cloudy_count": 1040,
+  "partly_cloudy_gain_pct": 0.102,
+  "partly_cloudy_angle_mae": 2.13,
+  "overcast_count": 858,
+  "overcast_gain_pct": 7.085,
+  "overcast_angle_mae": 39.12
+}
