@@ -1,14 +1,60 @@
-# `data/` — raw and derived NREL files
+# data/ -- NREL SRRL dataset files
 
-Keep large binaries here (Box upload: parquet + tar + optional weather/index CSVs).
+All data files are gitignored. Download from HuggingFace or rebuild locally.
 
-| Path | What it is |
-|------|------------|
-| **`merge_parquets/nrel_merged_2018_tar.parquet`** | 2018 training table: irradiance, labels, features; **image columns = tar arcnames** (not disk paths). Use with `data/nrel_images_2018_128.tar`. |
-| **`merge_parquets/nrel_merged_2018_2021.parquet`** | Optional legacy merge: **absolute filesystem paths** (e.g. TACC). For laptops prefer the `_tar` parquet + tar. |
-| **`nrel_images_2018_128.tar`** | ~1.1 GB archive of 128×128 sky images; member names match the arcnames in `nrel_merged_2018_tar.parquet`. |
-| **`nrel_images_2018_128_index.csv`** | Optional manifest / index for building or checking the tar (used by build scripts). |
-| **`nrel_images_2018_index.csv`** | Optional index for the larger 2018 image set naming. |
-| **`weather/*.csv`** | One CSV per day: NREL SRRL weather for merging into parquets (used when **rebuilding** merges locally). |
+## Quick Start
 
-**How to use (no rebuilding):** place the two merge files and the `.tar` as above, then run baselines from repo root (`python baselines/run_baselines_2018_tar.py`) or use `data_access/nrel_dataset.py` for PyTorch (see `data_access/README.md`).
+```bash
+# Download everything from HuggingFace
+python src/scripts/download_data.py
+
+# Or download just the preprocessed parquets
+python src/scripts/download_data.py --subset preprocessed
+```
+
+## Directory Layout
+
+```
+data/
+|-- images/              # Sky image tar archives (gitignored)
+|   |-- nrel_images_2018_128.tar    # ~1.1 GB, 128x128 fisheye images
+|-- meteorological/      # Raw NREL SRRL weather CSVs (gitignored)
+|   |-- 20180101.csv ... 20181231.csv  # One per day, used for rebuilding
+|-- preprocessed/        # Merged parquet files (gitignored)
+|   |-- nrel_merged_2018_tar.parquet   # Training table with tar arcnames
+```
+
+## File Descriptions
+
+| Path | Description |
+| ---- | ----------- |
+| `preprocessed/nrel_merged_2018_tar.parquet` | 2018 training table: irradiance, labels, features. Image columns contain tar archive member names. |
+| `images/nrel_images_2018_128.tar` | ~1.1 GB archive of 128x128 sky images. Member names match arcnames in the parquet. |
+| `meteorological/*.csv` | One CSV per day from NREL SRRL BMS. Used only when rebuilding parquets from scratch. |
+
+## Usage
+
+For PyTorch data loading, use `src.data`:
+
+```python
+from src.data import get_dataloaders
+
+train_loader, val_loader = get_dataloaders(
+    parquet_path="data/preprocessed/nrel_merged_2018_tar.parquet",
+    tar_path="data/images/nrel_images_2018_128.tar",
+)
+```
+
+For baselines, run from repo root:
+
+```bash
+python baselines/run_baselines.py
+```
+
+## Rebuilding from Scratch
+
+Place raw weather CSVs in `meteorological/`, then:
+
+```bash
+python src/scripts/build_nrel_parquet.py
+```

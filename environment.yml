@@ -1,0 +1,26 @@
+name: interstellar
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pytorch>=2.2
+  - torchvision>=0.17
+  - pytorch-cuda=12.1
+  - numpy>=2.0
+  - pandas>=2.0
+  - pyarrow
+  - pvlib-python>=0.11
+  - matplotlib>=3.8
+  - scikit-learn
+  - pillow
+  - tqdm
+  - jupyter
+  - ipykernel
+  - pip
+  - pip:
+    - wandb
+    - huggingface_hub
+    - python-dotenv
